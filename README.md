@@ -51,12 +51,11 @@ Todo routines, AI provider, and Gmail connection.
 
 **Themes**
 
-Two built-in themes (InboxDeck, Classic) plus custom themes imported from a
-`.zip` file in Settings → Themes:
+Four built-in themes (InboxDeck, Classic, Peach, Olive) plus custom themes
+imported from a `.zip` file in Settings → Themes:
 
     theme.json   colours (primary, background, surface, onSurface, outline, done, later, trash, ...),
-                 optional `strings` overrides (appName, holdToDictate, lowPriority, ...),
-                 optional `launcher` preset ("default" or "avec") for the app icon + name
+                 optional `strings` overrides (appName, holdToDictate, lowPriority, ...)
     logo.png     optional image shown on the sign-in screen
 
 Imported themes are stored in the app's files directory and can be deleted

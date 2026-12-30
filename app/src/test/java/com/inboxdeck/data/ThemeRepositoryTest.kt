@@ -81,25 +81,6 @@ class ThemeRepositoryTest {
     }
 
     @Test
-    fun themeZipCanSelectLauncherPreset() {
-        val context = ApplicationProvider.getApplicationContext<Context>()
-        val repo = ThemeRepository(context)
-        val zip = zipOf(
-            "theme.json" to """
-                {
-                  "id": "avec-preset",
-                  "name": "Avec Preset",
-                  "light": { "primary": "#4F5BD5", "background": "#F6F6F9", "surface": "#FFFFFF" },
-                  "launcher": "avec"
-                }
-            """.trimIndent(),
-        )
-        val theme = repo.install(zip).getOrThrow()
-        assertEquals("avec", theme.launcher)
-        assertTrue(repo.remove(theme.id))
-    }
-
-    @Test
     fun rejectsZipWithoutThemeJson() {
         val context = ApplicationProvider.getApplicationContext<Context>()
         val repo = ThemeRepository(context)
@@ -114,6 +95,8 @@ class ThemeRepositoryTest {
         val ids = repo.all().map { it.id }
         assertTrue("default" in ids)
         assertTrue("classic" in ids)
+        assertTrue("peach" in ids)
+        assertTrue("olive" in ids)
     }
 
     @Test

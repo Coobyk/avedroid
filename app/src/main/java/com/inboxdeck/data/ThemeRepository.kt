@@ -42,7 +42,6 @@ class ThemeRepository(private val context: Context) {
             logoFile = logo,
             builtIn = false,
             strings = ThemeStrings().withOverrides(spec.strings),
-            launcher = spec.launcher,
         )
     }
 
