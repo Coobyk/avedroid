@@ -55,6 +55,8 @@ fun SettingsScreen(vm: AppViewModel, onBack: () -> Unit) {
     val settings by vm.settings.collectAsStateWithLifecycle()
     val signIn by vm.signIn.collectAsStateWithLifecycle()
     val signedIn by vm.signedIn.collectAsStateWithLifecycle()
+    val themes by vm.themes.collectAsStateWithLifecycle()
+    val themeInstall by vm.themeInstall.collectAsStateWithLifecycle()
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     var showGmailDialog by remember { mutableStateOf(false) }
@@ -65,6 +67,17 @@ fun SettingsScreen(vm: AppViewModel, onBack: () -> Unit) {
         if (signIn.success) {
             showGmailDialog = false
             vm.clearSignInState()
+        }
+    }
+
+    val themePicker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+        if (uri != null) {
+            scope.launch {
+                val bytes = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+                    runCatching { context.contentResolver.openInputStream(uri)?.use { it.readBytes() } }.getOrNull()
+                }
+                if (bytes != null) vm.installTheme(bytes)
+            }
         }
     }
 
@@ -105,6 +118,44 @@ fun SettingsScreen(vm: AppViewModel, onBack: () -> Unit) {
                     title = "Google OAuth client ID",
                     value = settings.googleClientId.ifBlank { "not set" },
                     onClick = { showOAuthDialog = true },
+                )
+            }
+
+            SettingsSection("Themes") {
+                themes.forEach { theme ->
+                    SettingsRow(
+                        title = theme.name,
+                        value = if (theme.builtIn) theme.author else "imported",
+                        onClick = { vm.selectTheme(theme.id) },
+                        trailing = {
+                            if (theme.id == settings.themeId) {
+                                Text("✓", color = MaterialTheme.colorScheme.primary, fontSize = 18.sp)
+                            } else if (!theme.builtIn) {
+                                Text(
+                                    "Delete",
+                                    color = MaterialTheme.colorScheme.error,
+                                    fontSize = 13.sp,
+                                    modifier = Modifier.clickable { vm.deleteTheme(theme.id) }.padding(start = 8.dp),
+                                )
+                            }
+                        },
+                    )
+                }
+                SettingsRow(
+                    title = "Import theme (.zip)",
+                    onClick = { themePicker.launch(arrayOf("application/zip", "application/octet-stream", "*/*")) },
+                )
+                if (themeInstall.error != null) {
+                    Text(themeInstall.error!!, color = MaterialTheme.colorScheme.error, fontSize = 13.sp, modifier = Modifier.padding(horizontal = 20.dp, vertical = 4.dp))
+                }
+                if (themeInstall.success != null) {
+                    Text(themeInstall.success!!, color = MaterialTheme.colorScheme.primary, fontSize = 13.sp, modifier = Modifier.padding(horizontal = 20.dp, vertical = 4.dp))
+                }
+                Text(
+                    "A theme zip contains theme.json with colour hex values and an optional logo.png.",
+                    fontSize = 12.sp,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.padding(horizontal = 20.dp, vertical = 6.dp),
                 )
             }
 

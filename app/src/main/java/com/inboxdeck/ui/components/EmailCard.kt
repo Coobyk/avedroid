@@ -32,7 +32,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.inboxdeck.model.MailThread
-import com.inboxdeck.ui.theme.InboxDeckPalette
+import com.inboxdeck.ui.theme.LocalAccents
 
 @Composable
 fun EmailCard(
@@ -138,11 +138,11 @@ fun EmailCard(
                 modifier = Modifier
                     .align(Alignment.TopEnd)
                     .padding(16.dp)
-                    .border(2.dp, InboxDeckPalette.Done, RoundedCornerShape(8.dp))
+                    .border(2.dp, LocalAccents.current.done, RoundedCornerShape(8.dp))
                     .background(MaterialTheme.colorScheme.surface, RoundedCornerShape(8.dp))
                     .padding(horizontal = 10.dp, vertical = 4.dp),
             ) {
-                Text("Done", color = InboxDeckPalette.Done, fontWeight = FontWeight.Bold)
+                Text("Done", color = LocalAccents.current.done, fontWeight = FontWeight.Bold)
             }
         }
         if (dragX < -40f) {
@@ -150,11 +150,11 @@ fun EmailCard(
                 modifier = Modifier
                     .align(Alignment.TopStart)
                     .padding(16.dp)
-                    .border(2.dp, InboxDeckPalette.Later, RoundedCornerShape(8.dp))
+                    .border(2.dp, LocalAccents.current.later, RoundedCornerShape(8.dp))
                     .background(MaterialTheme.colorScheme.surface, RoundedCornerShape(8.dp))
                     .padding(horizontal = 10.dp, vertical = 4.dp),
             ) {
-                Text("Later", color = InboxDeckPalette.Later, fontWeight = FontWeight.Bold)
+                Text("Later", color = LocalAccents.current.later, fontWeight = FontWeight.Bold)
             }
         }
         if (dragY > 40f) {
@@ -162,11 +162,11 @@ fun EmailCard(
                 modifier = Modifier
                     .align(Alignment.BottomCenter)
                     .padding(16.dp)
-                    .border(2.dp, InboxDeckPalette.Trash, RoundedCornerShape(8.dp))
+                    .border(2.dp, LocalAccents.current.trash, RoundedCornerShape(8.dp))
                     .background(MaterialTheme.colorScheme.surface, RoundedCornerShape(8.dp))
                     .padding(horizontal = 10.dp, vertical = 4.dp),
             ) {
-                Text("Trash", color = InboxDeckPalette.Trash, fontWeight = FontWeight.Bold)
+                Text("Trash", color = LocalAccents.current.trash, fontWeight = FontWeight.Bold)
             }
         }
     }

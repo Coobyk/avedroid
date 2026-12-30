@@ -59,7 +59,7 @@ import com.inboxdeck.ui.AppViewModel
 import com.inboxdeck.ui.components.RoundIconButton
 import com.inboxdeck.ui.components.SenderAvatar
 import com.inboxdeck.ui.components.htmlToAnnotated
-import com.inboxdeck.ui.theme.InboxDeckPalette
+import com.inboxdeck.ui.theme.LocalAccents
 
 @Composable
 fun DetailScreen(
@@ -99,7 +99,7 @@ fun DetailScreen(
             ) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     IconButton(onClick = { vm.markDone(thread.id); onBack() }) {
-                        Icon(Icons.Rounded.Check, "Done", tint = InboxDeckPalette.Done)
+                        Icon(Icons.Rounded.Check, "Done", tint = LocalAccents.current.done)
                     }
                     IconButton(onClick = { vm.markTodo(thread.id); onBack() }) {
                         Icon(Icons.Rounded.Schedule, "Todo")

@@ -63,7 +63,7 @@ import com.inboxdeck.ui.components.EmailCard
 import com.inboxdeck.ui.components.PillButton
 import com.inboxdeck.ui.components.RoundIconButton
 import com.inboxdeck.ui.components.SwipeableCard
-import com.inboxdeck.ui.theme.InboxDeckPalette
+import com.inboxdeck.ui.theme.LocalAccents
 import kotlinx.coroutines.launch
 
 @Composable
@@ -297,7 +297,7 @@ private fun ActionRow(
                     text = "Done",
                     icon = Icons.Rounded.Check,
                     onClick = onDone,
-                    contentColor = InboxDeckPalette.Done,
+                    contentColor = LocalAccents.current.done,
                     modifier = Modifier.weight(1f),
                 )
             }
@@ -373,7 +373,7 @@ private fun LowImportanceCard(
                         PillButton(
                             "Done",
                             icon = Icons.Rounded.Check,
-                            contentColor = InboxDeckPalette.Done,
+                            contentColor = LocalAccents.current.done,
                             onClick = onDone,
                             modifier = Modifier.weight(1f),
                         )

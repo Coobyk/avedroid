@@ -59,11 +59,12 @@ import com.inboxdeck.ui.theme.InboxDeckTheme
 @Composable
 fun InboxDeckApp(vm: AppViewModel) {
     val settings by vm.settings.collectAsStateWithLifecycle()
+    val theme by vm.theme.collectAsStateWithLifecycle()
     val signedIn by vm.signedIn.collectAsStateWithLifecycle()
     val navController = rememberNavController()
     var viewAsList by rememberSaveable { mutableStateOf(false) }
 
-    InboxDeckTheme(settings.appearance) {
+    InboxDeckTheme(settings.appearance, theme) {
         if (!signedIn) {
             SignInScreen(vm)
             return@InboxDeckTheme

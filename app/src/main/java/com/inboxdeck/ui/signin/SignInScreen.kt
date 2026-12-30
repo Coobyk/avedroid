@@ -1,9 +1,11 @@
 package com.inboxdeck.ui.signin
 
 import android.content.Intent
+import android.graphics.BitmapFactory
 import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -32,6 +34,8 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
@@ -48,6 +52,7 @@ import kotlinx.coroutines.launch
 fun SignInScreen(vm: AppViewModel) {
     val signIn by vm.signIn.collectAsStateWithLifecycle()
     val settings by vm.settings.collectAsStateWithLifecycle()
+    val theme by vm.theme.collectAsStateWithLifecycle()
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
 
@@ -75,13 +80,24 @@ fun SignInScreen(vm: AppViewModel) {
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Spacer(Modifier.height(64.dp))
-        Box(
-            contentAlignment = Alignment.Center,
-            modifier = Modifier
-                .size(76.dp)
-                .background(MaterialTheme.colorScheme.primary, CircleShape),
-        ) {
-            Text("A", color = MaterialTheme.colorScheme.onPrimary, fontSize = 38.sp, fontWeight = FontWeight.SemiBold)
+        val logoBitmap = remember(theme.logoFile?.absolutePath) {
+            theme.logoFile?.let { BitmapFactory.decodeFile(it.absolutePath) }
+        }
+        if (logoBitmap != null) {
+            Image(
+                bitmap = logoBitmap.asImageBitmap(),
+                contentDescription = "Logo",
+                modifier = Modifier.size(76.dp).clip(RoundedCornerShape(18.dp)),
+            )
+        } else {
+            Box(
+                contentAlignment = Alignment.Center,
+                modifier = Modifier
+                    .size(76.dp)
+                    .background(MaterialTheme.colorScheme.primary, CircleShape),
+            ) {
+                Text("A", color = MaterialTheme.colorScheme.onPrimary, fontSize = 38.sp, fontWeight = FontWeight.SemiBold)
+            }
         }
         Spacer(Modifier.height(16.dp))
         Text("InboxDeck", fontSize = 28.sp, fontWeight = FontWeight.SemiBold)

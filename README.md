@@ -45,9 +45,20 @@ Gmail inbox — there is no demo or bundled email data.
 
 **Settings**
 
-Accounts, Appearance (System/Light/Dark), Swipe direction, Notifications,
+Accounts, Themes, Appearance (System/Light/Dark), Swipe direction, Notifications,
 Left-handed layout, Zen mode, Add signature, Default reply action,
 Todo routines, AI provider, and Gmail connection.
+
+**Themes**
+
+Two built-in themes (InboxDeck, Classic) plus custom themes imported from a
+`.zip` file in Settings → Themes:
+
+    theme.json   colours (primary, background, surface, onSurface, outline, done, later, trash, ...)
+    logo.png     optional image shown on the sign-in screen
+
+Imported themes are stored in the app's files directory and can be deleted
+again from the same screen.
 
 ## Build & test
 

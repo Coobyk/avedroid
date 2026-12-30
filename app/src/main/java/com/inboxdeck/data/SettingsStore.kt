@@ -32,6 +32,7 @@ data class Settings(
     val aiModel: String = "",
     val aiApiKey: String = "",
     val googleClientId: String = "",
+    val themeId: String = "default",
 )
 
 private val Context.settingsDataStore by preferencesDataStore(name = "settings")
@@ -58,6 +59,7 @@ class SettingsStore(private val context: Context) {
         val aiModel = stringPreferencesKey("ai_model")
         val aiApiKey = stringPreferencesKey("ai_api_key")
         val googleClientId = stringPreferencesKey("google_client_id")
+        val themeId = stringPreferencesKey("theme_id")
     }
 
     val settings: Flow<Settings> = context.settingsDataStore.data.map { p ->
@@ -81,6 +83,7 @@ class SettingsStore(private val context: Context) {
             aiModel = p[Keys.aiModel] ?: "",
             aiApiKey = p[Keys.aiApiKey] ?: "",
             googleClientId = p[Keys.googleClientId] ?: "",
+            themeId = p[Keys.themeId] ?: "default",
         )
     }
 
@@ -106,6 +109,7 @@ class SettingsStore(private val context: Context) {
                 aiModel = prefs[Keys.aiModel] ?: "",
                 aiApiKey = prefs[Keys.aiApiKey] ?: "",
                 googleClientId = prefs[Keys.googleClientId] ?: "",
+                themeId = prefs[Keys.themeId] ?: "default",
             )
             val next = transform(current)
             prefs[Keys.appearance] = next.appearance.name
@@ -127,6 +131,7 @@ class SettingsStore(private val context: Context) {
             prefs[Keys.aiModel] = next.aiModel
             prefs[Keys.aiApiKey] = next.aiApiKey
             prefs[Keys.googleClientId] = next.googleClientId
+            prefs[Keys.themeId] = next.themeId
         }
     }
 }

@@ -9,7 +9,10 @@ import com.inboxdeck.ai.OpenAiCompatibleAi
 import com.inboxdeck.auth.GmailAuth
 import com.inboxdeck.auth.GmailTokens
 import com.inboxdeck.data.Settings
+import com.inboxdeck.data.AppTheme
+import com.inboxdeck.data.BuiltInThemes
 import com.inboxdeck.data.SettingsStore
+import com.inboxdeck.data.ThemeRepository
 import com.inboxdeck.gmail.GmailApi
 import com.inboxdeck.mail.ImapMailClient
 import com.inboxdeck.model.Importance
@@ -21,6 +24,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
@@ -41,9 +45,16 @@ data class SignInState(
     val success: Boolean = false,
 )
 
+data class ThemeInstallState(
+    val loading: Boolean = false,
+    val error: String? = null,
+    val success: String? = null,
+)
+
 class AppViewModel(application: Application) : AndroidViewModel(application) {
 
     private val settingsStore = SettingsStore(application)
+    private val themeRepository = ThemeRepository(application)
 
     val settings: StateFlow<Settings> = settingsStore.settings
         .stateIn(viewModelScope, SharingStarted.Eagerly, Settings())
@@ -63,9 +74,20 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
     private val _signIn = MutableStateFlow(SignInState())
     val signIn: StateFlow<SignInState> = _signIn.asStateFlow()
 
+    private val _themes = MutableStateFlow(BuiltInThemes.all)
+    val themes: StateFlow<List<AppTheme>> = _themes.asStateFlow()
+
+    val theme: StateFlow<AppTheme> = combine(settings, _themes) { s, list ->
+        list.firstOrNull { it.id == s.themeId } ?: BuiltInThemes.InboxDeck
+    }.stateIn(viewModelScope, SharingStarted.Eagerly, BuiltInThemes.InboxDeck)
+
+    private val _themeInstall = MutableStateFlow(ThemeInstallState())
+    val themeInstall: StateFlow<ThemeInstallState> = _themeInstall.asStateFlow()
+
     private val gmailApi: GmailApi = GmailApi(tokenProvider = { gmailAccessToken() })
 
     init {
+        _themes.value = themeRepository.all()
         viewModelScope.launch {
             applyDailyRoutines()
             val stored = settingsStore.settings.first()
@@ -254,6 +276,42 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
 
     fun clearSignInState() {
         _signIn.value = SignInState()
+    }
+
+    // ---- Themes ---------------------------------------------------------
+
+    fun installTheme(zipBytes: ByteArray) {
+        _themeInstall.value = ThemeInstallState(loading = true)
+        viewModelScope.launch {
+            val result = themeRepository.install(zipBytes)
+            result.fold(
+                onSuccess = { theme ->
+                    _themes.value = themeRepository.all()
+                    settingsStore.update { it.copy(themeId = theme.id) }
+                    _themeInstall.value = ThemeInstallState(success = "Installed \"${theme.name}\"")
+                },
+                onFailure = { error ->
+                    _themeInstall.value = ThemeInstallState(error = error.message ?: "Invalid theme file")
+                },
+            )
+        }
+    }
+
+    fun clearThemeInstallState() {
+        _themeInstall.value = ThemeInstallState()
+    }
+
+    fun selectTheme(id: String) {
+        viewModelScope.launch { settingsStore.update { it.copy(themeId = id) } }
+    }
+
+    fun deleteTheme(id: String) {
+        viewModelScope.launch {
+            themeRepository.remove(id)
+            _themes.value = themeRepository.all()
+            val current = settingsStore.settings.first().themeId
+            if (current == id) settingsStore.update { it.copy(themeId = "default") }
+        }
     }
 
     fun refresh() {
