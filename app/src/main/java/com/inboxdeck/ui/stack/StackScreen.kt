@@ -58,6 +58,7 @@ import com.inboxdeck.triage.InboxEngine
 import com.inboxdeck.triage.SenderGroup
 import com.inboxdeck.triage.SwipeDirection
 import com.inboxdeck.ui.AppViewModel
+import com.inboxdeck.ui.theme.LocalThemeStrings
 import com.inboxdeck.ui.components.InboxDeckCard
 import com.inboxdeck.ui.components.EmailCard
 import com.inboxdeck.ui.components.PillButton
@@ -334,7 +335,7 @@ private fun LowImportanceCard(
         item {
             InboxDeckCard(Modifier.fillMaxWidth()) {
                 Column(Modifier.padding(20.dp)) {
-                    Text("Low priority", fontSize = 22.sp, fontWeight = FontWeight.SemiBold)
+                    Text(LocalThemeStrings.current.lowPriorityGroup, fontSize = 22.sp, fontWeight = FontWeight.SemiBold)
                     Spacer(Modifier.height(4.dp))
                     Text(
                         "${groups.size} senders · $total emails",
@@ -369,7 +370,7 @@ private fun LowImportanceCard(
                     }
                     Spacer(Modifier.height(10.dp))
                     Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                        PillButton("Show individually", onClick = onBreakout, modifier = Modifier.weight(1f))
+                        PillButton(LocalThemeStrings.current.showIndividually, onClick = onBreakout, modifier = Modifier.weight(1f))
                         PillButton(
                             "Done",
                             icon = Icons.Rounded.Check,

@@ -60,6 +60,46 @@ class ThemeRepositoryTest {
     }
 
     @Test
+    fun themeZipCanOverrideStrings() {
+        val context = ApplicationProvider.getApplicationContext<Context>()
+        val repo = ThemeRepository(context)
+        val zip = zipOf(
+            "theme.json" to """
+                {
+                  "id": "retro",
+                  "name": "Retro",
+                  "light": { "primary": "#4F5BD5", "background": "#F6F6F9", "surface": "#FFFFFF" },
+                  "strings": { "appName": "RetroMail", "holdToDictate": "Hold to talk" }
+                }
+            """.trimIndent(),
+        )
+        val theme = repo.install(zip).getOrThrow()
+        assertEquals("RetroMail", theme.strings.appName)
+        assertEquals("Hold to talk", theme.strings.holdToDictate)
+        assertEquals("Low priority", theme.strings.lowPriority)
+        assertTrue(repo.remove(theme.id))
+    }
+
+    @Test
+    fun themeZipCanSelectLauncherPreset() {
+        val context = ApplicationProvider.getApplicationContext<Context>()
+        val repo = ThemeRepository(context)
+        val zip = zipOf(
+            "theme.json" to """
+                {
+                  "id": "avec-preset",
+                  "name": "Avec Preset",
+                  "light": { "primary": "#4F5BD5", "background": "#F6F6F9", "surface": "#FFFFFF" },
+                  "launcher": "avec"
+                }
+            """.trimIndent(),
+        )
+        val theme = repo.install(zip).getOrThrow()
+        assertEquals("avec", theme.launcher)
+        assertTrue(repo.remove(theme.id))
+    }
+
+    @Test
     fun rejectsZipWithoutThemeJson() {
         val context = ApplicationProvider.getApplicationContext<Context>()
         val repo = ThemeRepository(context)

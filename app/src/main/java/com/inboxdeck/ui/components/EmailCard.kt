@@ -1,5 +1,6 @@
 package com.inboxdeck.ui.components
 
+import com.inboxdeck.ui.theme.LocalThemeStrings
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -125,7 +126,7 @@ fun EmailCard(
                                 Spacer(Modifier.width(6.dp))
                                 Text("Reply", fontWeight = FontWeight.Medium, fontSize = 16.sp)
                             }
-                            Text("Hold to dictate", fontSize = 13.sp, color = MaterialTheme.colorScheme.onPrimary.copy(alpha = 0.8f))
+                            Text(LocalThemeStrings.current.holdToDictate, fontSize = 13.sp, color = MaterialTheme.colorScheme.onPrimary.copy(alpha = 0.8f))
                         }
                     }
                 }

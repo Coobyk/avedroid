@@ -56,6 +56,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.inboxdeck.model.Importance
 import com.inboxdeck.model.MailThread
 import com.inboxdeck.ui.AppViewModel
+import com.inboxdeck.ui.theme.LocalThemeStrings
 import com.inboxdeck.ui.components.RoundIconButton
 import com.inboxdeck.ui.components.SenderAvatar
 import com.inboxdeck.ui.components.htmlToAnnotated
@@ -120,7 +121,7 @@ fun DetailScreen(
                 RoundIconButton(Icons.Rounded.MoreHoriz, "More", onClick = { showMenu = true }, size = 42.dp)
                 DropdownMenu(expanded = showMenu, onDismissRequest = { showMenu = false }) {
                     DropdownMenuItem(text = { Text("Important") }, onClick = { vm.setImportance(thread.id, Importance.HIGH); showMenu = false })
-                    DropdownMenuItem(text = { Text("Low priority") }, onClick = { vm.setImportance(thread.id, Importance.LOW); showMenu = false })
+                    DropdownMenuItem(text = { Text(LocalThemeStrings.current.lowPriority) }, onClick = { vm.setImportance(thread.id, Importance.LOW); showMenu = false })
                     DropdownMenuItem(
                         text = { Text(if (thread.starred) "Unstar" else "Star") },
                         onClick = { vm.toggleStar(thread.id); showMenu = false },

@@ -11,6 +11,7 @@ import com.inboxdeck.auth.GmailTokens
 import com.inboxdeck.data.Settings
 import com.inboxdeck.data.AppTheme
 import com.inboxdeck.data.BuiltInThemes
+import com.inboxdeck.data.LauncherManager
 import com.inboxdeck.data.SettingsStore
 import com.inboxdeck.data.ThemeRepository
 import com.inboxdeck.gmail.GmailApi
@@ -91,6 +92,7 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
         viewModelScope.launch {
             applyDailyRoutines()
             val stored = settingsStore.settings.first()
+            LauncherManager.apply(getApplication(), themeRepository.byId(stored.themeId).launcher)
             if (!stored.imapEmail.isNullOrBlank() && !stored.imapPassword.isNullOrBlank()) {
                 _signedIn.value = true
                 loadImapInbox(stored.imapEmail, stored.imapPassword)
@@ -288,6 +290,7 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
                 onSuccess = { theme ->
                     _themes.value = themeRepository.all()
                     settingsStore.update { it.copy(themeId = theme.id) }
+                    LauncherManager.apply(getApplication(), theme.launcher)
                     _themeInstall.value = ThemeInstallState(success = "Installed \"${theme.name}\"")
                 },
                 onFailure = { error ->
@@ -302,6 +305,7 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     fun selectTheme(id: String) {
+        LauncherManager.apply(getApplication(), themeRepository.byId(id).launcher)
         viewModelScope.launch { settingsStore.update { it.copy(themeId = id) } }
     }
 
@@ -310,7 +314,10 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
             themeRepository.remove(id)
             _themes.value = themeRepository.all()
             val current = settingsStore.settings.first().themeId
-            if (current == id) settingsStore.update { it.copy(themeId = "default") }
+            if (current == id) {
+                LauncherManager.apply(getApplication(), null)
+                settingsStore.update { it.copy(themeId = "default") }
+            }
         }
     }
 

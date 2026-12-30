@@ -13,6 +13,7 @@ import com.inboxdeck.data.AppTheme
 import com.inboxdeck.data.Appearance
 import com.inboxdeck.data.BuiltInThemes
 import com.inboxdeck.data.ThemeColors
+import com.inboxdeck.data.ThemeStrings
 import com.inboxdeck.data.parseThemeColor
 
 data class Accents(val done: Color, val later: Color, val trash: Color)
@@ -20,6 +21,8 @@ data class Accents(val done: Color, val later: Color, val trash: Color)
 val LocalAccents = compositionLocalOf {
     Accents(Color(0xFF2E7D32), Color(0xFFB26A1B), Color(0xFFC0392B))
 }
+
+val LocalThemeStrings = compositionLocalOf { ThemeStrings() }
 
 @Composable
 fun InboxDeckTheme(
@@ -39,6 +42,7 @@ fun InboxDeckTheme(
             later = parseThemeColor(palette.later),
             trash = parseThemeColor(palette.trash),
         ),
+        LocalThemeStrings provides theme.strings,
     ) {
         MaterialTheme(colorScheme = palette.toColorScheme(dark), content = content)
     }

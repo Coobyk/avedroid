@@ -40,6 +40,9 @@ data class ThemeSpec(
     val light: ThemeColors,
     val dark: ThemeColors? = null,
     val logo: String? = null,
+    val strings: Map<String, String> = emptyMap(),
+    /** Launcher identity preset: "default" or "avec". */
+    val launcher: String? = null,
 )
 
 data class AppTheme(
@@ -50,6 +53,8 @@ data class AppTheme(
     val dark: ThemeColors,
     val logoFile: File? = null,
     val builtIn: Boolean = false,
+    val strings: ThemeStrings = ThemeStrings(),
+    val launcher: String? = null,
 )
 
 object BuiltInThemes {

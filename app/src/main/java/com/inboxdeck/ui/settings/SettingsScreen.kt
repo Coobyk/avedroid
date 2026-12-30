@@ -45,6 +45,7 @@ import com.inboxdeck.data.DefaultReplyAction
 import com.inboxdeck.data.Settings
 import com.inboxdeck.data.SwipeDirectionSetting
 import com.inboxdeck.ui.AppViewModel
+import com.inboxdeck.ui.theme.LocalThemeStrings
 import com.inboxdeck.ui.components.PillButton
 import com.inboxdeck.ui.components.SettingsRow
 import com.inboxdeck.ui.components.SettingsToggleRow
@@ -192,7 +193,7 @@ fun SettingsScreen(vm: AppViewModel, onBack: () -> Unit) {
                 SettingsToggleRow("Zen mode", settings.zenMode) { value ->
                     vm.updateSettings { it.copy(zenMode = value) }
                 }
-                SettingsToggleRow("Add signature", settings.addSignature) { value ->
+                SettingsToggleRow(LocalThemeStrings.current.addSignature, settings.addSignature) { value ->
                     vm.updateSettings { it.copy(addSignature = value) }
                 }
                 SettingsRow(
@@ -209,10 +210,10 @@ fun SettingsScreen(vm: AppViewModel, onBack: () -> Unit) {
             }
 
             SettingsSection("Todos") {
-                SettingsToggleRow("Bring dated todos back to the stack", settings.returnDueTodos) { value ->
+                SettingsToggleRow(LocalThemeStrings.current.bringDatedTodos, settings.returnDueTodos) { value ->
                     vm.updateSettings { it.copy(returnDueTodos = value) }
                 }
-                SettingsToggleRow("Weekly catch-up for undated todos", settings.fridayCatchUp) { value ->
+                SettingsToggleRow(LocalThemeStrings.current.weeklyCatchUp, settings.fridayCatchUp) { value ->
                     vm.updateSettings { it.copy(fridayCatchUp = value) }
                 }
             }

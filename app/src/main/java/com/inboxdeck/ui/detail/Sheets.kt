@@ -54,6 +54,7 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.inboxdeck.model.MailThread
 import com.inboxdeck.ui.AppViewModel
+import com.inboxdeck.ui.theme.LocalThemeStrings
 import com.inboxdeck.ui.components.PillButton
 
 private fun Context.hasRecordPermission(): Boolean =
@@ -109,6 +110,7 @@ private fun rememberVoice(onText: (String) -> Unit): Pair<() -> Unit, () -> Unit
 fun ReplySheet(vm: AppViewModel, thread: MailThread, onDismiss: () -> Unit) {
     val ai by vm.ai.collectAsStateWithLifecycle()
     val settings by vm.settings.collectAsStateWithLifecycle()
+    val strings = LocalThemeStrings.current
     var text by remember { mutableStateOf("") }
     var addSignature by remember { mutableStateOf(settings.addSignature) }
 
@@ -131,7 +133,7 @@ fun ReplySheet(vm: AppViewModel, thread: MailThread, onDismiss: () -> Unit) {
             OutlinedTextField(
                 value = text,
                 onValueChange = { text = it },
-                placeholder = { Text("Say a few points — InboxDeck writes the email") },
+                placeholder = { Text(strings.replyPlaceholder) },
                 modifier = Modifier.fillMaxWidth(),
                 minLines = 4,
                 shape = RoundedCornerShape(16.dp),
@@ -185,13 +187,13 @@ fun ReplySheet(vm: AppViewModel, thread: MailThread, onDismiss: () -> Unit) {
             }
             Spacer(Modifier.height(12.dp))
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Text("Add signature", modifier = Modifier.weight(1f), fontSize = 15.sp)
+                Text(strings.addSignature, modifier = Modifier.weight(1f), fontSize = 15.sp)
                 Switch(checked = addSignature, onCheckedChange = { addSignature = it })
             }
             Spacer(Modifier.height(8.dp))
             Button(
                 onClick = {
-                    val body = if (addSignature) "$text\n\nSent from InboxDeck" else text
+                    val body = if (addSignature) "$text\n\n${strings.signatureSuffix}" else text
                     vm.sendReply(thread, body)
                 },
                 enabled = text.isNotBlank() && !ai.sending,

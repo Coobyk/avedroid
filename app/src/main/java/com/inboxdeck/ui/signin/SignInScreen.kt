@@ -46,6 +46,7 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.inboxdeck.auth.GmailAuth
 import com.inboxdeck.ui.AppViewModel
+import com.inboxdeck.ui.theme.LocalThemeStrings
 import kotlinx.coroutines.launch
 
 @Composable
@@ -100,10 +101,10 @@ fun SignInScreen(vm: AppViewModel) {
             }
         }
         Spacer(Modifier.height(16.dp))
-        Text("InboxDeck", fontSize = 28.sp, fontWeight = FontWeight.SemiBold)
+        Text(LocalThemeStrings.current.appName, fontSize = 28.sp, fontWeight = FontWeight.SemiBold)
         Spacer(Modifier.height(6.dp))
         Text(
-            "Sign in to your Gmail account to start clearing your stack.",
+            LocalThemeStrings.current.signInTagline,
             fontSize = 15.sp,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             textAlign = TextAlign.Center,

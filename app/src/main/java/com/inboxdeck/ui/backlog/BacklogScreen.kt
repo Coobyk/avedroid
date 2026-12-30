@@ -32,6 +32,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.inboxdeck.ui.AppViewModel
+import com.inboxdeck.ui.theme.LocalThemeStrings
 import kotlinx.coroutines.delay
 
 @Composable
@@ -69,9 +70,9 @@ fun BacklogScreen(vm: AppViewModel) {
                     fontSize = 14.sp,
                 )
                 Spacer(Modifier.height(28.dp))
-                Text("Clear the backlog in a minute", fontSize = 17.sp, fontWeight = FontWeight.Medium)
+                Text(LocalThemeStrings.current.backlogTitle, fontSize = 17.sp, fontWeight = FontWeight.Medium)
                 Spacer(Modifier.height(14.dp))
-                Step(1, "Review important emails", "InboxDeck will surface anything that might still need your attention")
+                Step(1, "Review important emails", LocalThemeStrings.current.backlogStep1)
                 Step(2, "Skim the rest in groups", "Promotions, newsletters, receipts, and other less important emails")
                 Step(3, "Clear your backlog safely", "Emails will be marked read and stay in your Gmail inbox")
                 Spacer(Modifier.weight(1f))
@@ -84,7 +85,7 @@ fun BacklogScreen(vm: AppViewModel) {
             }
             1 -> {
                 Spacer(Modifier.height(80.dp))
-                Text("Clearing your backlog", fontSize = 22.sp, fontWeight = FontWeight.SemiBold)
+                Text(LocalThemeStrings.current.backlogClearing, fontSize = 22.sp, fontWeight = FontWeight.SemiBold)
                 Spacer(Modifier.height(10.dp))
                 Text("$cleared emails are being marked read", color = MaterialTheme.colorScheme.onSurfaceVariant)
                 Spacer(Modifier.height(24.dp))
@@ -104,7 +105,7 @@ fun BacklogScreen(vm: AppViewModel) {
                     Text("✓", color = MaterialTheme.colorScheme.primary, fontSize = 30.sp)
                 }
                 Spacer(Modifier.height(12.dp))
-                Text("All caught up!", fontSize = 22.sp, fontWeight = FontWeight.SemiBold)
+                Text(LocalThemeStrings.current.backlogDone, fontSize = 22.sp, fontWeight = FontWeight.SemiBold)
                 Text("$cleared emails marked read", color = MaterialTheme.colorScheme.onSurfaceVariant)
                 Spacer(Modifier.height(160.dp))
             }
